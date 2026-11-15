@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlo Idotta Radio · 24/7</title>
+<meta name="description" content="La radio di Carlo Idotta, cantautore di Nichelino (Torino). In diretta 24 ore su 24.">
+<meta property="og:title" content="Carlo Idotta Radio · 24/7">
+<meta property="og:description" content="Le canzoni di Carlo Idotta in diretta 24 ore su 24, oppure scegli tu cosa ascoltare.">
+<meta name="theme-color" content="#0c0e12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0e12; --card:#141820; --card2:#1a1f29; --line:#252b37;
+    --text:#eef1f5; --muted:#8b94a5; --dim:#5d6575;
+    --accent:#ff6a2b; --accent2:#ffb02b; --live:#ff3b3b; --ok:#3ddc84;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --sans:'Space Grotesk',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans)}
+  body{min-height:100vh;
+    background:
+      radial-gradient(1200px 500px at 50% -10%, rgba(140,150,170,.16), transparent 70%),
+      radial-gradient(800px 300px at 0% 30%, rgba(120,130,150,.08), transparent 70%),
+      var(--bg);}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+  header{display:flex;align-items:center;gap:12px;padding:6px 0 18px;border-bottom:1px solid var(--line)}
+  .logo{width:42px;height:42px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none;box-shadow:0 0 24px rgba(255,106,43,.35)}
+  .logo svg{width:22px;height:22px}
+  .brand h1{font-size:16px;letter-spacing:.14em;margin:0;text-transform:uppercase}
+  .brand p{margin:2px 0 0;font:11px var(--mono);color:var(--muted);letter-spacing:.08em}
+  .stats{margin-left:auto;text-align:right;font:11px var(--mono);color:var(--muted);line-height:1.6}
+  .stats b{color:var(--text);font-weight:600}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-right:5px;vertical-align:1px;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  .hero{padding:22px 0 14px}
+  .kicker{font:11px var(--mono);letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+  .hero h2{font-size:clamp(26px,7vw,40px);line-height:1.05;margin:8px 0 8px}
+  .hero p{color:var(--muted);margin:0;font-size:14px;line-height:1.5}
+
+  .player{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:10px;position:relative;overflow:hidden}
+  .player:before{content:"";position:absolute;inset:-40% -20% auto;height:180px;background:radial-gradient(closest-side,rgba(200,210,225,.08),transparent);pointer-events:none}
+  .disc{width:150px;height:150px;margin:6px auto 18px;border-radius:50%;
+    background:repeating-radial-gradient(circle at center,#101318 0 2px,#171b22 2px 4px);
+    border:1px solid #2a303b;display:grid;place-items:center;position:relative}
+  .disc .lab{width:56px;height:56px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font:700 9px var(--mono);color:#fff;letter-spacing:.06em;text-align:center;line-height:1.2}
+  .disc.spin{animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .badge{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#232935;color:var(--muted)}
+  .badge.live{background:rgba(255,59,59,.14);color:#ff8080}
+  .badge.demand{background:rgba(255,176,43,.14);color:var(--accent2)}
+  .badge .dot{margin-right:0}
+  .now{font-size:24px;font-weight:700;margin:12px 0 4px;line-height:1.15}
+  .sub{font:12px var(--mono);color:var(--muted)}
+  .bar{height:6px;background:#232935;border-radius:6px;margin:18px 0 6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px}
+  .times{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--dim)}
+  .controls{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .play{width:64px;height:64px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 24px rgba(255,106,43,.35);flex:none}
+  .play svg{width:26px;height:26px}
+  .btn{border:1px solid var(--line);background:#1d222c;color:var(--text);border-radius:999px;padding:10px 14px;font:600 13px var(--sans);cursor:pointer}
+  .btn.livebtn{border-color:rgba(255,59,59,.5);color:#ff8a8a}
+  .vol{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted)}
+  .vol input{width:110px;accent-color:var(--accent)}
+  .hint{margin-top:12px;font-size:13px;color:var(--muted)}
+  .next{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .next h3,.lib h3{font:600 11px var(--mono);letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin:0 0 10px}
+  .next ol{margin:0;padding:0;list-style:none}
+  .next li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;color:#cfd5df}
+  .next li span{font:12px var(--mono);color:var(--dim);flex:none}
+
+  .lib{margin-top:28px}
+  .libhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .search{width:100%;margin:6px 0 12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:15px var(--sans)}
+  .search:focus{outline:2px solid rgba(255,106,43,.5);border-color:transparent}
+  .list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:inherit;text-align:left;font:inherit}
+  .row:first-child{border-top:0}
+  .row:hover{background:#1a1f29}
+  .row .n{font:11px var(--mono);color:var(--dim);width:26px;flex:none}
+  .row .t{flex:1;font-size:15px}
+  .row .d{font:12px var(--mono);color:var(--muted);flex:none}
+  .row .tag{font:600 10px var(--mono);letter-spacing:.1em;padding:3px 7px;border-radius:999px;flex:none}
+  .row.onair .tag{background:rgba(255,59,59,.15);color:#ff8a8a}
+  .row.mine{background:rgba(255,176,43,.08)}
+  .row.mine .tag{background:rgba(255,176,43,.18);color:var(--accent2)}
+  .msg{padding:24px;text-align:center;color:var(--muted);font-size:14px}
+  footer{margin-top:36px;text-align:center;font:11px var(--mono);color:var(--dim);letter-spacing:.12em}
+  footer a{color:var(--muted)}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></svg>
+    </div>
+    <div class="brand">
+      <h1>Carlo Idotta Radio</h1>
+      <p>SOTTO LA NEBBIA · 24/7</p>
+    </div>
+    <div class="stats" id="stats">
+      <div class="hidden" id="statOnline"><span class="dot"></span><b id="nOnline">–</b> connessi ora</div>
+      <div class="hidden" id="statVisits"><b id="nVisits">–</b> visite</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">Nichelino · Torino · In onda sempre</div>
+    <h2>Le mie canzoni, 24 ore su 24</h2>
+    <p>Premi play per entrare nella diretta: ascolti quello che stanno ascoltando tutti in questo momento. Oppure scegli un brano dall'elenco qui sotto.</p>
+  </section>
+
+  <section class="player">
+    <div class="disc" id="disc"><div class="lab">CARLO<br>IDOTTA<br>24/7</div></div>
+    <span class="badge" id="badge">Caricamento…</span>
+    <div class="now" id="nowTitle">Sintonizzazione in corso</div>
+    <div class="sub" id="nowSub">&nbsp;</div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+    <div class="controls">
+      <button class="play" id="playBtn" aria-label="Play" disabled>
+        <svg id="icoPlay" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="icoPause" class="hidden" viewBox="0 0 24 24" fill="#fff"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <button class="btn livebtn hidden" id="liveBtn">● Torna in diretta</button>
+      <label class="vol">🔊<input type="range" id="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></label>
+    </div>
+    <div class="hint" id="hint"></div>
+    <div class="next">
+      <h3>Prossimi in onda</h3>
+      <ol id="nextList"></ol>
+    </div>
+  </section>
+
+  <section class="lib">
+    <div class="libhead"><h3>Tutti i brani</h3><span class="sub" id="libCount"></span></div>
+    <input class="search" id="search" type="search" placeholder="Cerca una canzone…" autocomplete="off">
+    <div class="list" id="list"><div class="msg">Caricamento dei brani…</div></div>
+  </section>
+
+  <footer>CARLO IDOTTA · CANTAUTORE · <a href="https://carloidotta.altervista.org">carloidotta.altervista.org</a></footer>
+</div>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+(function(){
+  // ====== IMPOSTAZIONI ======
+  var ITEM = 'carloidottaradio';                 // nome dell'archivio su archive.org
+  var EPOCH = Date.UTC(2026, 10, 15, 0, 0, 0);   // "accensione" della radio (non cambiare)
+  var SEED = 2411;                               // ordine della rotazione (cambialo per rimescolare)
+  var COUNTER = 'contatore.php';                 // contatore (stesso cartella)
+  // ==========================
+
+  var $ = function(id){ return document.getElementById(id); };
+  var audio = $('audio');
+  var tracks = [], rotation = [], cycle = 0;
+  var mode = 'idle';        // 'idle' | 'live' | 'demand'
+  var current = -1;         // indice in tracks del brano caricato
+  var pendingSeek = null;
+  var clockOffset = 0;      // differenza tra orologio del server e del telefono (ms)
+
+  function now(){ return Date.now() + clockOffset; }
+  function fmt(s){ s = Math.max(0, Math.floor(s||0)); var m = Math.floor(s/60), r = s%60; return m + ':' + (r<10?'0':'') + r; }
+  function parseLen(v){
+    if (v == null) return 0;
+    v = String(v).trim();
+    if (v.indexOf(':') >= 0){ var p = v.split(':').map(Number), t = 0; for (var i=0;i<p.length;i++) t = t*60 + (p[i]||0); return t; }
+    var n = parseFloat(v); return isFinite(n) ? n : 0;
+  }
+  function cleanTitle(f){
+    var t = f.title || f.name.replace(/\.mp3$/i, '');
+    t = t.replace(/^Carlo\s+Idotta\s*[-–—]\s*/i, '');
+    return t.trim();
+  }
+  function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  // ---------- Caricamento elenco da archive.org ----------
+  function loadTracks(){
+    return fetch('https://archive.org/metadata/' + ITEM, {cache:'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(meta){
+        var files = (meta.files || []).filter(function(f){ return /\.mp3$/i.test(f.name) && f.source === 'original'; });
+        if (!files.length) files = (meta.files || []).filter(function(f){ return /\.mp3$/i.test(f.name); });
+        files.sort(function(a,b){ return a.name.localeCompare(b.name, 'it'); });
+        tracks = files.map(function(f){
+          return {
+            name: f.name,
+            title: cleanTitle(f),
+            dur: parseLen(f.length) || 210,
+            url: 'https://archive.org/download/' + ITEM + '/' + encodeURIComponent(f.name).replace(/%2F/g, '/')
+          };
+        });
+        if (!tracks.length) throw new Error('nessun brano');
+        // rotazione mescolata, uguale per tutti gli ascoltatori
+        rotation = tracks.map(function(_, i){ return i; });
+        var rand = rng(SEED);
+        for (var i = rotation.length - 1; i > 0; i--){ var j = Math.floor(rand() * (i+1)); var tmp = rotation[i]; rotation[i] = rotation[j]; rotation[j] = tmp; }
+        cycle = rotation.reduce(function(s, i){ return s + tracks[i].dur; }, 0);
+      });
+  }
+
+  // Che cosa è in onda adesso? (uguale per tutti)
+  function liveAt(ms){
+    var t = ((ms - EPOCH) / 1000) % cycle; if (t < 0) t += cycle;
+    for (var k = 0; k < rotation.length; k++){
+      var tr = tracks[rotation[k]];
+      if (t < tr.dur) return { k: k, idx: rotation[k], pos: t };
+      t -= tr.dur;
+    }
+    return { k: 0, idx: rotation[0], pos: 0 };
+  }
+
+  // ---------- Riproduzione ----------
+  function load(idx, pos){
+    current = idx;
+    pendingSeek = pos > 1 ? pos : null;
+    audio.src = tracks[idx].url;
+    audio.load();
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(){ setHint('Tocca ▶ per far partire l\'audio.'); });
+    updateMediaSession();
+    renderList();
+  }
+  audio.addEventListener('loadedmetadata', function(){
+    if (pendingSeek != null){ try { audio.currentTime = Math.min(pendingSeek, (audio.duration||pendingSeek+1) - 1); } catch(e){} pendingSeek = null; }
+  });
+
+  function playLive(){
+    mode = 'live';
+    var l = liveAt(now());
+    // se siamo agli ultimi 2 secondi, passa direttamente al prossimo
+    if (tracks[l.idx].dur - l.pos < 2) { l = liveAt(now() + 2500); }
+    if (l.idx === current && !audio.paused && Math.abs(audio.currentTime - l.pos) < 4) { syncUI(); return; }
+    load(l.idx, l.pos);
+    setHint('');
+    syncUI();
+  }
+  function playDemand(idx){
+    mode = 'demand';
+    load(idx, 0);
+    setHint('Stai ascoltando un brano scelto da te. Quando finisce torni in diretta.');
+    syncUI();
+  }
+
+  audio.addEventListener('ended', function(){
+    if (mode === 'live'){
+      var justEnded = current, l = liveAt(now());
+      if (l.idx === justEnded){ // il file era più corto del previsto: vai al successivo
+        var nk = (l.k + 1) % rotation.length; mode = 'live'; load(rotation[nk], 0); syncUI(); return;
+      }
+      playLive();
+    } else if (mode === 'demand'){
+      playLive();
+    }
+  });
+  audio.addEventListener('error', function(){
+    if (!audio.src || mode === 'idle') return;
+    setHint('Questo brano non si carica, passo al successivo…');
+    setTimeout(function(){
+      if (mode === 'live'){ var l = liveAt(now()); load(rotation[(l.k + 1) % rotation.length], 0); }
+      else playLive();
+    }, 2000);
+  });
+  ['play','pause','playing','waiting'].forEach(function(ev){ audio.addEventListener(ev, syncUI); });
+
+  $('playBtn').addEventListener('click', function(){
+    if (!tracks.length) return;
+    if (!audio.paused){ audio.pause(); return; }
+    if (mode === 'demand' && current >= 0){ audio.play(); return; }
+    playLive(); // la radio non aspetta: riprendendo, torni a quello che è in onda ora
+  });
+  $('liveBtn').addEventListener('click', playLive);
+  $('vol').addEventListener('input', function(e){ audio.volume = parseFloat(e.target.value); });
+
+  // ---------- Interfaccia ----------
+  function setHint(t){ $('hint').textContent = t; }
+  function syncUI(){
+    var playing = !audio.paused && mode !== 'idle';
+    $('icoPlay').classList.toggle('hidden', playing);
+    $('icoPause').classList.toggle('hidden', !playing);
+    $('playBtn').setAttribute('aria-label', playing ? 'Pausa' : 'Play');
+    $('disc').classList.toggle('spin', playing);
+    $('liveBtn').classList.toggle('hidden', mode !== 'demand');
+    var b = $('badge');
+    if (mode === 'demand'){ b.className = 'badge demand'; b.textContent = 'Scelto da te'; }
+    else if (mode === 'live' && playing){ b.className = 'badge live'; b.innerHTML = '<span class="dot"></span>In diretta'; }
+    else { b.className = 'badge'; b.innerHTML = '<span class="dot"></span>In onda ora'; }
+  }
+  function tick(){
+    if (!tracks.length) return;
+    var l = liveAt(now());
+    var showIdx, pos, dur;
+    if (mode !== 'idle' && current >= 0 && audio.src){
+      showIdx = current; pos = audio.currentTime || 0; dur = audio.duration || tracks[current].dur;
+    } else {
+      showIdx = l.idx; pos = l.pos; dur = tracks[l.idx].dur;
+    }
+    $('nowTitle').textContent = tracks[showIdx].title;
+    $('nowSub').textContent = mode === 'demand' ? ('In diretta adesso: ' + tracks[l.idx].title) : ('Carlo Idotta · brano ' + (l.k+1) + ' di ' + rotation.length + ' in rotazione');
+    $('barFill').style.width = (dur ? Math.min(100, pos/dur*100) : 0) + '%';
+    $('tCur').textContent = fmt(pos); $('tDur').textContent = fmt(dur);
+    // prossimi in onda
+    if (tick.lastK !== l.k){
+      tick.lastK = l.k;
+      var html = '', startIn = tracks[l.idx].dur - l.pos;
+      for (var n = 1; n <= 3 && n < rotation.length; n++){
+        var tr = tracks[rotation[(l.k + n) % rotation.length]];
+        var at = new Date(now() + startIn*1000);
+        html += '<li>' + esc(tr.title) + '<span>' + pad(at.getHours()) + ':' + pad(at.getMinutes()) + '</span></li>';
+        startIn += tr.dur;
+      }
+      $('nextList').innerHTML = html;
+      renderList();
+    }
+  }
+  function pad(n){ return (n<10?'0':'') + n; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderList(){
+    if (!tracks.length) return;
+    var q = $('search').value.trim().toLowerCase();
+    var onAir = liveAt(now()).idx;
+    var html = '', shown = 0;
+    tracks.forEach(function(tr, i){
+      if (q && tr.title.toLowerCase().indexOf(q) < 0) return;
+      shown++;
+      var cls = 'row', tag = '';
+      if (mode === 'demand' && i === current){ cls += ' mine'; tag = '<span class="tag">IN ASCOLTO</span>'; }
+      else if (i === onAir){ cls += ' onair'; tag = '<span class="tag">IN ONDA</span>'; }
+      html += '<button class="' + cls + '" data-i="' + i + '"><span class="n">' + pad(i+1) + '</span><span class="t">' + esc(tr.title) + '</span>' + tag + '<span class="d">' + fmt(tr.dur) + '</span></button>';
+    });
+    $('list').innerHTML = shown ? html : '<div class="msg">Nessun brano trovato.</div>';
+  }
+  $('list').addEventListener('click', function(e){
+    var row = e.target.closest('.row'); if (!row) return;
+    var i = parseInt(row.getAttribute('data-i'), 10);
+    if (i === liveAt(now()).idx){ playLive(); } else { playDemand(i); }
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+  $('search').addEventListener('input', renderList);
+
+  // Comandi dalla schermata di blocco del telefono
+  function updateMediaSession(){
+    if (!('mediaSession' in navigator) || current < 0) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: tracks[current].title, artist: 'Carlo Idotta', album: 'Carlo Idotta Radio' });
+      navigator.mediaSession.setActionHandler('play', function(){ mode === 'demand' ? audio.play() : playLive(); });
+      navigator.mediaSession.setActionHandler('pause', function(){ audio.pause(); });
+    } catch(e){}
+  }
+
+  // ---------- Contatore ----------
+  var sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  function ping(first){
+    var t0 = Date.now();
+    fetch(COUNTER + '?id=' + sid + (first ? '&nuovo=1' : ''), {cache:'no-store'})
+      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(d){
+        var t1 = Date.now();
+        if (first && d.ora){ clockOffset = d.ora * 1000 - (t0 + t1) / 2; if (Math.abs(clockOffset) < 2000) clockOffset = 0; }
+        $('nOnline').textContent = d.online; $('nVisits').textContent = Number(d.visite).toLocaleString('it-IT');
+        $('statOnline').classList.remove('hidden'); $('statVisits').classList.remove('hidden');
+      })
+      .catch(function(){});
+  }
+
+  // ---------- Avvio ----------
+  ping(true);
+  setInterval(function(){ ping(false); }, 30000);
+  loadTracks().then(function(){
+    $('playBtn').disabled = false;
+    $('libCount').textContent = tracks.length + ' brani';
+    syncUI(); renderList(); tick();
+    setInterval(tick, 500);
+    setHint('Tocca ▶ per entrare in diretta.');
+  }).catch(function(err){
+    $('badge').textContent = 'Fuori onda';
+    $('nowTitle').textContent = 'Non riesco a caricare i brani';
+    $('nowSub').textContent = 'Controlla la connessione e ricarica la pagina.';
+    $('list').innerHTML = '<div class="msg">Elenco non disponibile al momento.</div>';
+  });
+})();
+</script>
+</body>
+</html>
