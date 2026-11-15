@@ -310,7 +310,7 @@
       showIdx = l.idx; pos = l.pos; dur = tracks[l.idx].dur;
     }
     $('nowTitle').textContent = tracks[showIdx].title;
-    $('nowSub').textContent = mode === 'demand' ? ('In diretta adesso: ' + tracks[l.idx].title) : ('Carlo Idotta · brano ' + (l.k+1) + ' di ' + rotation.length + ' in rotazione');
+    $('nowSub').textContent = mode === 'demand' ? ('In diretta adesso: ' + tracks[l.idx].title) : ('Carlo Idotta · n. ' + pad(showIdx+1) + ' dell\'elenco · ' + rotation.length + ' brani in rotazione');
     $('barFill').style.width = (dur ? Math.min(100, pos/dur*100) : 0) + '%';
     $('tCur').textContent = fmt(pos); $('tDur').textContent = fmt(dur);
     // prossimi in onda
