@@ -8,6 +8,11 @@
 <meta property="og:title" content="Carlo Idotta Radio · 24/7">
 <meta property="og:description" content="Le canzoni di Carlo Idotta in diretta 24 ore su 24, oppure scegli tu cosa ascoltare.">
 <meta name="theme-color" content="#0c0e12">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Idotta Radio">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -91,6 +96,7 @@
   .msg{padding:24px;text-align:center;color:var(--muted);font-size:14px}
   footer{margin-top:36px;text-align:center;font:11px var(--mono);color:var(--dim);letter-spacing:.12em}
   footer a{color:var(--muted)}
+  .installbtn{margin:4px 0 12px;border-color:rgba(255,106,43,.6);color:#ffb08a}
   .hidden{display:none!important}
 </style>
 </head>
@@ -113,6 +119,7 @@
   <section class="hero">
     <div class="kicker">Nichelino · Torino · In onda sempre</div>
     <h2>Le mie canzoni, 24 ore su 24</h2>
+    <button class="btn installbtn hidden" id="installBtn">📲 Installa l'app sul telefono</button>
     <p>Premi play per entrare nella diretta: ascolti quello che stanno ascoltando tutti in questo momento. Oppure scegli un brano dall'elenco qui sotto.</p>
   </section>
 
@@ -370,6 +377,17 @@
       })
       .catch(function(){});
   }
+
+  // ---------- App installabile ----------
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function(){}); }
+  var installEvt = null;
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); installEvt = e; $('installBtn').classList.remove('hidden'); });
+  $('installBtn').addEventListener('click', function(){
+    if (!installEvt) return;
+    installEvt.prompt();
+    installEvt.userChoice.then(function(){ installEvt = null; $('installBtn').classList.add('hidden'); });
+  });
+  window.addEventListener('appinstalled', function(){ $('installBtn').classList.add('hidden'); });
 
   // ---------- Avvio ----------
   ping(true);
