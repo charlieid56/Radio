@@ -181,7 +181,13 @@
     if (v.indexOf(':') >= 0){ var p = v.split(':').map(Number), t = 0; for (var i=0;i<p.length;i++) t = t*60 + (p[i]||0); return t; }
     var n = parseFloat(v); return isFinite(n) ? n : 0;
   }
+  // Titoli corretti a mano: 'nome file su archive.org': 'titolo da mostrare'
+  var TITOLI = {
+    'Carlo_Idotta_-_Le_mani_di_mio_padre__radio_.mp3': 'Le mani di mio padre',
+    'Carlo Idotta - Un caffe da dimenticare.mp3': 'Un caffè da dimenticare'
+  };
   function cleanTitle(f){
+    if (TITOLI.hasOwnProperty(f.name)) return TITOLI[f.name];
     var t = f.title || f.name.replace(/\.mp3$/i, '');
     t = t.replace(/^Carlo\s+Idotta\s*[-–—]\s*/i, '');
     return t.trim();
@@ -195,7 +201,7 @@
       .then(function(meta){
         var files = (meta.files || []).filter(function(f){ return /\.mp3$/i.test(f.name) && f.source === 'original'; });
         if (!files.length) files = (meta.files || []).filter(function(f){ return /\.mp3$/i.test(f.name); });
-        files.sort(function(a,b){ return a.name.localeCompare(b.name, 'it'); });
+        files.sort(function(a,b){ return cleanTitle(a).localeCompare(cleanTitle(b), 'it') || a.name.localeCompare(b.name, 'it'); });
         tracks = files.map(function(f){
           return {
             name: f.name,
